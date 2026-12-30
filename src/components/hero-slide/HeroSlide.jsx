@@ -3,7 +3,7 @@ import React, { useEffect, useRef, useState } from "react";
 import SwiperCore, { Autoplay } from "swiper";
 import { Swiper, SwiperSlide } from "swiper/react";
 
-import Button, { OutlineButton } from "./../button/Button";
+import Button from "./../button/Button";
 import Modal, { ModalContent } from "./../modal/Modal";
 
 import tmdbApi, { category, movieType } from "./../../api/tmdbApi";
@@ -71,23 +71,6 @@ const HeroSlideItem = (props) => {
   const background = apiConfig.originalImage(
     item.backdrop_path ? item.backdrop_path : item.poster_path
   );
-
-  const setModalActive = async () => {
-    const modal = document.querySelector(`#modal_${item.id}`);
-
-    const videos = await tmdbApi.getVideos(category.movie, item.id);
-
-    if (videos.results.length > 0) {
-      const videoSrc = "https://www.youtube.com/embed/" + videos.results[0].key;
-      modal
-        .querySelector(".modal__content > iframe")
-        .setAttribute("src", videoSrc);
-    } else {
-      modal.querySelector(".modal__content").innerHTML = "No trailer";
-    }
-
-    modal.classList.toggle("active");
-  };
 
   return (
     <div
